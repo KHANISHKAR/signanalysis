@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Build
+build/
+dist/
+coverage/
+
+# Environment
+.env*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Uploads (runtime data)
+backend/uploads/
+
+# Model weights (too large for git — use Git LFS or download separately)
+models/signet_weights.pth
+
+# CEDAR dataset
+models/signatures/
+models/*.rar
+
+# HuggingFace cache
+.cache/

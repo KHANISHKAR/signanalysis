@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocVerify</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>DocVerify</h1>
+    </header>
+    
+    <main>
+        <section id="section-references">
+            <h2>Reference Signatures</h2>
+            <div class="card">
+                <div id="ref-grid" class="ref-grid">
+                    <!-- Thumbnails go here -->
+                </div>
+                
+                <div class="upload-zone" id="ref-dropzone">
+                    <p>Drop reference signature image or click to upload</p>
+                    <input type="file" id="ref-input" accept="image/jpeg, image/png" hidden>
+                </div>
+                
+                <div class="ref-input-group mt-4">
+                    <input type="text" id="signer-name" placeholder="Signer name">
+                    <button class="btn-primary" id="btn-add-ref">Add</button>
+                    <div id="ref-spinner" class="spinner hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-analysis">
+            <h2>Document Analysis</h2>
+            <div class="card">
+                <div class="upload-zone" id="doc-dropzone">
+                    <p id="doc-upload-text">Drop scanned document here or click to upload</p>
+                    <input type="file" id="doc-input" accept="image/*, application/pdf" hidden>
+                    <img id="doc-preview" class="hidden" alt="Document preview">
+                </div>
+                <div class="actions mt-4 text-center">
+                     <button class="btn-primary" id="btn-analyse" disabled>Analyse Document</button>
+                     <div id="analyse-spinner" class="spinner hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-results" class="hidden">
+            <h2>Results</h2>
+            <div class="results-grid">
+                <div class="card result-panel text-panel">
+                    <div class="panel-header">
+                        <h3>Extracted Text</h3>
+                        <button class="btn-ghost" id="btn-copy">📋 Copy to clipboard</button>
+                    </div>
+                    <pre id="extracted-text-block"></pre>
+                    <p class="char-count" id="char-count">0 characters</p>
+                </div>
+
+                <div class="card result-panel verdict-panel">
+                    <h3>Signature Verdict</h3>
+                    <div id="verdict-wrapper" class="text-center">
+                        <div id="verdict-badge" class="verdict-badge"></div>
+                        <div class="confidence-wrapper mt-4">
+                            <span class="label">Confidence</span>
+                            <div id="confidence-score" class="confidence-score"></div>
+                            <p id="matched-ref" class="matched-text mt-2"></p>
+                        </div>
+                        <div class="confidence-bar-container mt-4">
+                            <div id="confidence-bar" class="confidence-bar"></div>
+                        </div>
+                        <details class="score-breakdown mt-4">
+                            <summary>Score breakdown</summary>
+                            <div id="score-breakdown-list"></div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
